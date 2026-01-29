@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter-Designer | Professional Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1><span class="icon">∿</span> FILTER-DESIGNER</h1>
+        <p>Craft Your Perfect Frequency Response</p>
+    </div>
+    
+    <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+        <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+</header>
+
+        <main class="grid-layout">
+            <section class="input-panel card">
+    <h3>GİRİŞ EĞİŞKENLERİ</h3>
+    
+    <div class="input-group">
+    <label>Hesaplama Modu</label>
+    <select id="calcMode" onchange="toggleMode()">
+        <option value="findR">Filtre Tasarla (Direnç Bul)</option>
+        <option value="findF">Devre Analizi (Frekans Bul)</option>
+    </select>
+</div>
+
+    <div class="input-group">
+        <label>Filtre Tipi</label>
+        <select id="filterType">
+            <option value="lp">Low-Pass (Alçak Geçiren)</option>
+            <option value="hp">High-Pass (Yüksek Geçiren)</option>
+            <option value="bp">Band-Pass (Bant Geçiren)</option>
+        </select>
+    </div>
+
+    <div class="input-group" id="freqInputGroup">
+        <label>Hedef Kesim Frekansı (<i>fc</i>)</label>
+        <div class="freq-input">
+            <input type="number" id="frequency" value="1">
+            <select id="unit">
+                <option value="1">Hz</option>
+                <option value="1000" selected>kHz</option>
+                <option value="1000000">MHz</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group" id="resInputGroup" style="display:none;">
+        <label>Direnç Değeri (<i>R</i>)</label>
+        <div class="freq-input"> <input type="number" id="resistorInput" value="10">
+            <select id="resUnit">
+                <option value="1">Ω</option>
+                <option value="1000" selected>kΩ</option>
+                <option value="1000000">MΩ</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Kapasitör Değeri (<i>C</i>)</label>
+        <input type="text" id="capValue" value="10nF" placeholder="Örn: 10nF">
+    </div>
+
+    <button id="calculateBtn">TASARIMI HESAPLA</button>
+</section>
+
+            <section class="output-panel">
+                <div class="card design-output">
+                    <h3>TASARIM ÇIKTISI</h3>
+                    <div id="schematic" class="placeholder-box">
+                        [Devre Şeması Alanı]
+                    </div>
+                </div>
+
+                <div class="card graph-output">
+                    <h3>FREKANS YANITI</h3>
+                    <div class="chart-container">
+                        <canvas id="responseChart"></canvas>
+                </div>
+</div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
